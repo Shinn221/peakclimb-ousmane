@@ -1,0 +1,273 @@
+/* PeakClimb Toulouse - Feuille de style principale */
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  background-color: #ffffff;
+  color: #1f2937;
+  line-height: 1.5;
+}
+
+.page-shell {
+  width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* En-tête et navigation */
+.site-header {
+  background-color: #0f172a;
+  color: #ffffff;
+  padding: 8px 0;
+}
+
+.header-inner {
+  width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  color: #f97316;
+  font-weight: 800;
+  font-size: 20px;
+  text-decoration: none;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.main-nav a {
+  color: #e2e8f0;
+  text-decoration: none;
+  font-size: 11px;
+  padding: 2px 5px;
+  height: 22px;
+  line-height: 18px;
+}
+
+.icon-btn {
+  width: 22px;
+  height: 22px;
+  font-size: 11px;
+  padding: 0;
+  border: 1px solid #475569;
+  background: #1e293b;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+/* Section Hero */
+.hero-section {
+  height: 100vh;
+  overflow: hidden;
+  background-color: #f8fafc;
+  display: flex;
+  align-items: center;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+@keyframes aggressiveBounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-8px) scale(1.06); }
+}
+
+.live-badge {
+  display: inline-block;
+  background-color: #f97316;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  animation: aggressiveBounce 0.7s infinite ease-in-out;
+}
+
+.hero-copy h1 {
+  font-size: 46px;
+  line-height: 1.1;
+  margin: 16px 0;
+}
+
+.hero-subtitle {
+  color: #9ca3af;
+  font-size: 15px;
+}
+
+.promo-strip {
+  width: 460px;
+  background-color: #ffedd5;
+  color: #9a3412;
+  padding: 10px 14px;
+  border-left: 4px solid #f97316;
+  margin: 16px 0;
+  font-size: 13px;
+}
+
+.hero-cta-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.btn-primary,
+.btn-outline {
+  display: inline-block;
+  font-size: 12px;
+  padding: 4px 10px;
+  height: 24px;
+  line-height: 16px;
+  text-decoration: none;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.btn-primary {
+  background-color: #f97316;
+  color: #ffffff;
+}
+
+.btn-outline {
+  border: 1px solid #0f172a;
+  color: #0f172a;
+}
+
+.hero-visual img {
+  width: 100%;
+  border-radius: 12px;
+}
+
+/* Sections de contenu */
+.content-section {
+  padding: 48px 0;
+}
+
+.alt-bg {
+  background-color: #f3f4f6;
+}
+
+.muted-text {
+  color: #a3a3a3;
+  font-size: 14px;
+}
+
+.main-with-sidebar {
+  display: grid;
+  grid-template-columns: 1fr 260px;
+  gap: 28px;
+  align-items: start;
+}
+
+.walls-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+/* Cartes des secteurs */
+.wall-card {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 14px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #ffffff;
+  padding: 12px;
+}
+
+.wall-card img {
+  width: 100%;
+  border-radius: 6px;
+}
+
+.wall-body h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+}
+
+.wall-body p {
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+
+.wall-hover-info {
+  opacity: 0;
+  pointer-events: none;
+  background-color: #0f172a;
+  color: #ffffff;
+  padding: 6px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  transition: opacity 0.2s ease;
+}
+
+.wall-card:hover .wall-hover-info {
+  opacity: 1;
+}
+
+/* Tableau des tarifs */
+.pricing-table {
+  width: 820px;
+  border-collapse: collapse;
+  background-color: #ffffff;
+}
+
+.pricing-table th,
+.pricing-table td {
+  border: 1px solid #d1d5db;
+  padding: 12px;
+  text-align: left;
+}
+
+.pricing-table th {
+  background-color: #0f172a;
+  color: #ffffff;
+}
+
+/* Formulaire de rappel */
+.callback-form {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.callback-form input {
+  font-size: 12px;
+  padding: 6px 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  width: 220px;
+}
+
+.btn-submit-small {
+  height: 26px;
+  font-size: 12px;
+  padding: 0 12px;
+  background-color: #0f172a;
+  color: #ffffff;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Pied de page */
+.site-footer {
+  background-color: #f3f4f6;
+  color: #a3a3a3;
+  padding: 24px 0;
+  text-align: center;
+  font-size: 13px;
+}
