@@ -1,24 +1,29 @@
-const form = document.getElementById('callback-form');
-const feedback = document.getElementById('form-feedback');
+const CACHE_NAME = 'peakclimb-v1';
+const ASSETS = [
+  './',
+  './index.html',
+  './tarifs.html',
+  './css/styles.css',
+  './js/app.js',
+  './manifest.webmanifest',
+  './assets/icons/icon-192.png',
+  './assets/icons/icon-512.png'
+];
 
-if (form && feedback) {
-  form.addEventListener('submit', (event) => {
-    event.preventDefault();
-    feedback.textContent = 'Demande enregistrée. Un moniteur PeakClimb vous rappellera sous peu.';
-    form.reset();
-  });
-}
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
+  );
+});
 
-const favBtn = document.getElementById('fav-btn');
-if (favBtn) {
-  favBtn.addEventListener('click', () => {
-    favBtn.textContent = favBtn.textContent === '★' ? '✓' : '★';
-  });
-}
+self.addEventListener('fetch', (event) => {
+  event.respondWith(
+    caches.match(event.request).then((cached) => cached || fetch(event.request))
+  );
+});
 
-const helpBtn = document.getElementById('help-btn');
-if (helpBtn) {
-  helpBtn.addEventListener('click', () => {
-    alert('PeakClimb Toulouse - Ouvert tous les jours de 09h à 23h.');
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
   });
 }
